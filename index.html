@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Janus Capital JSC - Pioneering investment group driving transformative growth and sustainable impact.">
+    <meta name="keywords" content="Janus Capital, investment, finance, technology, education, real estate, Vietnam">
+    <title>Janus Capital JSC - Tăng trưởng Đột phá & Tác động Lâu dài</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightslider@1.1.6/dist/css/lightslider.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/lightslider@1.1.6/dist/js/lightslider.min.js"></script>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, system-ui, Arial, sans-serif;
+        }
+        :root {
+            --primary: #1a3c6d;
+            --secondary: #00c4b4;
+            --accent: #ffca28;
+            --light: #f8fafc;
+            --dark: #1a202c;
+            --gray: #718096;
+            --gradient: linear-gradient(135deg, #1a3c6d, #00c4b4);
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Animated Circles Background */
+        .circles-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--light) 0%, #ffffff 100%);
+        }
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            will-change: transform, opacity;
+            filter: blur(0.5px) saturate(130%);
+            mix-blend-mode: multiply;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+        @keyframes floatX {
+            0% { transform: translate3d(-120vw, var(--v), 0) scale(var(--s)); }
+            50% { transform: translate3d(0vw, calc(var(--v) + var(--w)), 0) scale(calc(var(--s) * 1.05)); }
+            100% { transform: translate3d(120vw, var(--v), 0) scale(var(--s)); }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .circle {
+            width: var(--size);
+            height: var(--size);
+            left: var(--left);
+            top: var(--top);
+            background: var(--color);
+            animation: floatX var(--dur) ease-in-out var(--delay) infinite alternate;
+        }
+        .circle.spin {
+            animation: floatX var(--dur) ease-in-out var(--delay) infinite alternate, spin calc(var(--dur) * 4) linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .circle {
+                animation: none;
+                opacity: 0.5;
+            }
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title h2 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            animation: slideIn 0.5s ease;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 196, 180, 0.3);
+        }
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo img {
+            height: 50px;
+            transition: transform 0.3s ease;
+        }
+        .logoa img {
+            height: 140px;
+            width: 200px;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover img {
+            transform: scale(1.05);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            transition: transform 0.3s ease;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        nav .dropdown {
+            position: relative;
+        }
+        nav .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--gradient);
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            z-index: 1;
+        }
+        nav .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        nav .dropdown-content li {
+            margin: 0;
+            padding: 10px 20px;
+        }
+        nav .dropdown-content li a {
+            color: white;
+            font-weight: 400;
+        }
+        nav .dropdown-content li a:hover {
+            color: var(--accent);
+        }
+        .dropdown-icon {
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu-btn:hover {
+            transform: rotate(90deg);
+        }
+        .flag-button {
+            width: 32px;
+            height: 21px;
+            border-radius: 4px;
+            perspective: 500px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+        .flag-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 400ms cubic-bezier(.2, .9, .3, 1);
+            box-shadow: 0 2px 5px rgba(10, 20, 40, 0.15);
+            border-radius: 4px;
+        }
+        .flag-button[aria-pressed="true"] .flag-inner {
+            transform: rotateY(180deg);
+        }
+        .flag-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .front {
+            transform: rotateY(0deg);
+        }
+        .back {
+            transform: rotateY(180deg);
+        }
+        .flag-button:focus-visible .flag-inner {
+            box-shadow: 0 0 0 2px rgba(3, 102, 214, 0.2), 0 2px 5px rgba(10, 20, 40, 0.15);
+        }
+        .flag-button:hover .flag-inner {
+            transform: scale(1.1);
+        }
+        .flag-button[aria-pressed="true"]:hover .flag-inner {
+            transform: rotateY(180deg) scale(1.1);
+        }
+        svg {
+            width: 90%;
+            height: 90%;
+            display: block;
+        }
+        /* Hero Section - Optimized */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 60, 109, 0.9), rgba(0, 196, 180, 0.8)), url('https://images.unsplash.com/photo-1509043759401-136742328bb8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.3;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1.2s ease;
+            padding: 0 15px;
+        }
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .hero-btns .btn {
+            padding: 12px 30px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        .hero-btns .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+        }
+        .hero-btns .btn-outline:hover {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 8px 20px rgba(255, 202, 40, 0.3);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        .about-image {
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.7s ease;
+            object-fit: cover;
+        }
+        .about-image:hover img {
+            transform: scale(1.1);
+        }
+        /* Slider Sections (Sectors, Leaders, News) */
+        .sectors, .leaders, .news {
+            background: linear-gradient(135deg, #f5f7fa, #e2e8f0);
+        }
+        ul#sectorsSlider li, ul#leadersSlider li, ul#newsSlider li {
+            text-align: left;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            height: auto;
+        }
+        ul#sectorsSlider img, ul#leadersSlider img, ul#newsSlider img {
+            width: 337px;
+            height: 224px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .sector-content h3, .leader-info h3, .news-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        .sector-content p, .leader-info p, .news-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 10px;
+        }
+        .sector-content .btn, .leader-info .btn, .news-content .btn {
+            font-size: 0.9rem;
+            padding: 8px 20px;
+        }
+        .leader-info .title {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        .leader-quote {
+            font-style: italic;
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin: 10px 0;
+            position: relative;
+            padding: 0 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .leader-quote::before, .leader-quote::after {
+            content: '"';
+            font-size: 1.5rem;
+            color: var(--accent);
+            position: absolute;
+        }
+        .leader-quote::before {
+            top: -5px;
+            left: 0;
+        }
+        .leader-quote::after {
+            bottom: -15px;
+            right: 0;
+        }
+        /* Impact Section */
+        .impact {
+            background: linear-gradient(rgba(10, 37, 64, 0.95), rgba(10, 37, 64, 0.95)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        .impact .section-title h2 {
+            color: white;
+        }
+        .impact .section-title::after {
+            background: var(--accent);
+        }
+        .impact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .impact-content p {
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+        .impact-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .stat {
+            transition: transform 0.4s ease;
+        }
+        .stat:hover {
+            transform: scale(1.1);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 1rem;
+        }
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        .contact-details {
+            margin-bottom: 25px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+        .contact-item:hover {
+            transform: translateX(8px);
+        }
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        .contact-item:hover .contact-icon {
+            transform: rotate(360deg);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 8px rgba(0, 196, 180, 0.2);
+            outline: none;
+        }
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        /* Footer */
+        footer {
+            background: var(--gradient);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        .footer-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+        .social-links a:hover {
+            background: var(--accent);
+            transform: scale(1.15);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+        }
+        /* LightSlider Custom Styles */
+        .lSSlideOuter .lSPager.lSpg > li a {
+            background-color: var(--gray);
+        }
+        .lSSlideOuter .lSPager.lSpg > li.active a, .lSSlideOuter .lSPager.lSpg > li:hover a {
+            background-color: var(--secondary);
+        }
+        .lightSlider li {
+            transition: transform 0.3s ease;
+        }
+        .lightSlider li:hover {
+            transform: translateY(-5px);
+        }
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 60px 0 20px; /* Space for language icon */
+            }
+            nav {
+                position: fixed;
+                top: -320px;
+                left: -100%;
+                width: 250px;
+                height: 100vh;
+                background: var(--gradient);
+                transition: left 0.3s ease;
+                z-index: 1001;
+                padding-top: 70px; /* Account for header height */
+                border-radius: 10px;
+            }
+            nav.active {
+                left: 0;
+            }
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+            nav ul li {
+                margin: 10px 0;
+            }
+            nav .dropdown-content {
+                position: static;
+                background: none;
+                box-shadow: none;
+                padding-left: 20px;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero {
+                padding: 100px 0;
+                min-height: 80vh;
+            }
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            .impact-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            .stat {
+                margin: 10px 0;
+            }
+        }
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .logo img {
+                height: 30px;
+            }
+            .flag-button {
+                width: 28px;
+                height: 18px;
+            }
+            .header-container {
+                padding: 0 50px 0 20px;
+            }
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Circles Background -->
+    <section class="circles-section">
+        <div class="circle" style="--size:28vmin; --top:10%; --left:10%; --dur:30s; --delay:-2s; --color:rgba(56,161,255,0.25); --s:1; --v:0px; --w:30px"></div>
+        <div class="circle spin" style="--size:40vmin; --top:55%; --left:5%; --dur:40s; --delay:-6s; --color:rgba(255,95,109,0.2); --s:1.05; --v:10px; --w:50px"></div>
+        <div class="circle" style="--size:10vmin; --top:20%; --left:70%; --dur:26s; --delay:-1s; --color:rgba(165,94,234,0.25); --s:.9; --v:-6px; --w:18px"></div>
+        <div class="circle" style="--size:6vmin; --top:75%; --left:82%; --dur:22s; --delay:-4s; --color:rgba(255,205,56,0.3); --s:.6; --v:2px; --w:10px"></div>
+        <div class="circle" style="--size:16vmin; --top:40%; --left:50%; --dur:36s; --delay:-3s; --color:rgba(66,153,225,0.22); --s:1; --v:-20px; --w:45px"></div>
+        <div class="circle" style="--size:8vmin; --top:60%; --left:30%; --dur:28s; --delay:-8s; --color:rgba(255,99,71,0.25); --s:.85; --v:8px; --w:20px"></div>
+        <div class="circle" style="--size:5vmin; --top:15%; --left:30%; --dur:20s; --delay:-5s; --color:rgba(181,126,220,0.22); --s:.5; --v:-12px; --w:12px"></div>
+        <div class="circle" style="--size:22vmin; --top:70%; --left:60%; --dur:48s; --delay:-10s; --color:rgba(255,213,79,0.18); --s:1.1; --v:6px; --w:60px"></div>
+        <div class="circle" style="--size:12vmin; --top:5%; --left:85%; --dur:32s; --delay:-2s; --color:rgba(96,165,250,0.2); --s:.95; --v:-4px; --w:22px"></div>
+        <div class="circle" style="--size:7vmin; --top:48%; --left:15%; --dur:24s; --delay:-7s; --color:rgba(255,120,120,0.2); --s:.7; --v:22px; --w:14px"></div>
+    </section>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo"><img src="JanusLogo_Gold 2.png" alt="Janus Capital Logo"></a>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home" data-translate="nav-home">Trang chủ</a></li>
+                    <li class="dropdown">
+                        <a href="#about" data-translate="nav-about">Về chúng tôi <i class="fas fa-chevron-down dropdown-icon"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="#sectors" data-translate="nav-sectors">Lĩnh vực</a></li>
+                            <li><a href="#leaders" data-translate="nav-leaders">Lãnh đạo</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#impact" data-translate="nav-impact">Tác động & Bền vững</a></li>
+                    <li><a href="#news" data-translate="nav-news">Tin tức</a></li>
+                    <li><a href="#contact" data-translate="nav-contact">Liên hệ</a></li>
+                    <li class="language-switcher">
+                            <button class="flag-button" id="flagBtn" aria-pressed="false" aria-label="Chuyển ngôn ngữ sang tiếng Việt" title="Nhấn để đổi ngôn ngữ">
+                                <div class="flag-inner">
+                                    <div class="flag-face front" role="img" aria-label="Cờ Vương quốc Anh">
+                                        <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <defs>
+                                                <clipPath id="r">
+                                                    <rect width="60" height="40" rx="2" ry="2"/>
+                                                </clipPath>
+                                            </defs>
+                                            <rect width="60" height="40" fill="#012169" rx="2" ry="2"/>
+                                            <polygon points="0,0 10,0 60,32 60,40 50,40 0,8" fill="#fff"/>
+                                            <polygon points="60,0 50,0 0,32 0,40 10,40 60,8" fill="#fff"/>
+                                            <polygon points="0,0 6,0 60,34 60,40 54,40 0,6" fill="#C8102E"/>
+                                            <polygon points="60,0 54,0 0,34 0,40 6,40 60,6" fill="#C8102E"/>
+                                            <rect x="24" y="0" width="12" height="40" fill="#fff"/>
+                                            <rect x="0" y="14" width="60" height="12" fill="#fff"/>
+                                            <rect x="26" y="0" width="8" height="40" fill="#C8102E"/>
+                                            <rect x="0" y="16" width="60" height="8" fill="#C8102E"/>
+                                            <rect x="0" y="0" width="60" height="40" fill="none" clip-path="url(#r)"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flag-face back" role="img" aria-label="Cờ Việt Nam">
+                                        <svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <!-- Nền đỏ -->
+                                            <rect width="30" height="20" fill="#DA251D"/>
+                                            <!-- Ngôi sao vàng 5 cánh -->
+                                            <polygon fill="#FFCC00"
+                                                points="
+                                                    15,4
+                                                    16.9,9
+                                                    22.2,9
+                                                    17.8,12.2
+                                                    19.5,17
+                                                    15,14
+                                                    10.5,17
+                                                    12.2,12.2
+                                                    7.8,9
+                                                    13.1,9
+                                                "/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1 data-translate="hero-title">Quá khứ chăm chỉ tạo nên tương lai thoải mái</h1>
+            <p data-translate="hero-text">Janus Capital JSC là một tập đoàn đầu tư tiên phong dựa trên tầm nhìn về sự phát triển đột phá và tác động lâu dài. Với sự hiện diện chiến lược trong các lĩnh vực chính như Tài chính, Giáo dục, Công nghệ, Giải trí và Bất động sản, Janus Capital JSC đã trở thành một lực lượng năng động thúc đẩy đổi mới và cơ hội.</p>
+            <div class="hero-btns">
+                <a href="#about" class="btn" data-translate="hero-btn-learn">Tìm hiểu thêm</a>
+                <a href="#contact" class="btn btn-outline" data-translate="hero-btn-contact">Liên hệ với chúng tôi</a>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="about-title">Về chúng tôi</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 data-translate="about-mission-title">Sứ mệnh của chúng tôi</h3>
+                    <p data-translate="about-mission-text">Tại Janus Capital JSC, chúng tôi tồn tại vì niềm tin vào những khả năng vô tận của đầu tư bền vững. Dù trong thời kỳ thịnh vượng hay bất ổn kinh tế, sức mạnh của chúng tôi nằm ở việc xác định các cơ hội mang lại lợi nhuận ý nghĩa.</p>
+                    <h3 data-translate="about-vision-title">Tầm nhìn của chúng tôi</h3>
+                    <p data-translate="about-vision-text">Tầm nhìn của chúng tôi là trở thành một trụ cột trong sự vươn lên tầm quốc tế của Việt Nam—trao quyền để đất nước sánh vai với các nền kinh tế tiên tiến nhất thế giới.</p>
+                    <h3 data-translate="about-philosophy-title">Triết lý của chúng tôi</h3>
+                    <p data-translate="about-philosophy-text">Chúng tôi tôn vinh những bài học từ quá khứ trong khi mạnh dạn định hình tương lai. Quan điểm kép giúp chúng tôi điều hướng sự phức tạp, nắm bắt cơ hội và dẫn đầu với mục đích.</p>
+                    <a href="#contact" class="btn" data-translate="hero-btn-contact">Tham gia hành trình</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80" alt="Văn phòng Janus Capital">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Sectors Section - Modified like Leaders -->
+    <section id="sectors" class="sectors">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="sectors-title">Lĩnh vực đầu tư của chúng tôi</h2>
+            </div>
+            <ul id="sectorsSlider">
+                <!-- Sector 1 -->
+                <li class="leader-card"> <!-- Changed to leader-card style -->
+                    <div class="leader-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS1P66jTCm4So9gLaYBlDcKia5Z4dpbHJCIA&s" alt="Ngành bán dẫn">
+                    </div>
+                    <div class="leader-info">
+                        <h3 data-translate="sector-semi-title">Ngành bán dẫn</h3>
+                        <div class="title" data-translate="sector-semi-title">Công nghệ tiên tiến</div>
+                        <p data-translate="sector-semi-text">Với một nhà máy chip đang được xây dựng tại Đà Nẵng, chúng tôi hướng đến việc thúc đẩy sự phát triển của các doanh nghiệp dẫn đầu trong lĩnh vực bán dẫn, góp phần định hình tương lai của điện toán, truyền thông và hơn thế nữa.</p>
+                        <div class="leader-quote" data-translate="sector-semi-text">"Định hình tương lai công nghệ toàn cầu thông qua đổi mới bán dẫn."</div>
+                        <a href="#contact" class="btn" data-translate="sector-btn">Tìm hiểu thêm</a>
+                    </div>
+                </li>
+                <!-- Sector 2 -->
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4wHQKjzdu3DLuZ-GjLsVzeFUYk0lytEUDCg&s" alt="Tài chính">
+                    </div>
+                    <div class="leader-info">
+                        <h3 data-translate="sector-finance-title">Tài chính</h3>
+                        <div class="title" data-translate="sector-finance-title">Fintech & Ngân hàng</div>
+                        <p data-translate="sector-finance-text">Chúng tôi hợp tác với các công ty tăng trưởng cao trong các lĩnh vực như fintech, ngân hàng, bảo hiểm và quản lý tài sản, cung cấp cả vốn và hướng dẫn chiến lược để thúc đẩy thành công.</p>
+                        <div class="leader-quote" data-translate="sector-finance-text">"Hỗ trợ sự phát triển của cảnh quan tài chính hiện đại."</div>
+                        <a href="#contact" class="btn" data-translate="sector-btn">Tìm hiểu thêm</a>
+                    </div>
+                </li>
+                <!-- Sector 3 -->
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ẩm thực & Đồ uống">
+                    </div>
+                    <div class="leader-info">
+                        <h3 data-translate="sector-fnb-title">Ẩm thực & Đồ uống</h3>
+                        <div class="title" data-translate="sector-fnb-title">F&B Innovation</div>
+                        <p data-translate="sector-fnb-text">Chúng tôi đầu tư vào một loạt các doanh nghiệp ẩm thực và đồ uống, từ startup sáng tạo đến các công ty đã thành lập, giúp họ mở rộng quy mô và thị trường.</p>
+                        <div class="leader-quote" data-translate="sector-fnb-text">"Định hình tương lai trải nghiệm ẩm thực toàn cầu."</div>
+                        <a href="#contact" class="btn" data-translate="sector-btn">Tìm hiểu thêm</a>
+                    </div>
+                </li>
+                <!-- Sector 4 -->
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Khách sạn">
+                    </div>
+                    <div class="leader-info">
+                        <h3 data-translate="sector-hospitality-title">Khách sạn</h3>
+                        <div class="title" data-translate="sector-hospitality-title">Hospitality Excellence</div>
+                        <p data-translate="sector-hospitality-text">Chúng tôi tập trung vào các cơ hội tăng trưởng cao trong các khách sạn, khu nghỉ dưỡng và trải nghiệm du lịch sáng tạo, tạo ra những trải nghiệm tuyệt vời cho khách hàng.</p>
+                        <div class="leader-quote" data-translate="sector-hospitality-text">"Định hình tương lai du lịch và khách sạn."</div>
+                        <a href="#contact" class="btn" data-translate="sector-btn">Tìm hiểu thêm</a>
+                    </div>
+                </li>
+                <!-- Sector 5 -->
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bán lẻ">
+                    </div>
+                    <div class="leader-info">
+                        <h3 data-translate="sector-retail-title">Bán lẻ</h3>
+                        <div class="title" data-translate="sector-retail-title">Retail Innovation</div>
+                        <p data-translate="sector-retail-text">Chúng tôi giúp các nhà bán lẻ mở rộng quy mô hiệu quả, cải thiện hoạt động và thích nghi với nhu cầu ngày càng thay đổi của người mua sắm hiện đại.</p>
+                        <div class="leader-quote" data-translate="sector-retail-text">"Tạo giá trị bền vững trong không gian bán lẻ."</div>
+                        <a href="#contact" class="btn" data-translate="sector-btn">Tìm hiểu thêm</a>
+                    </div>
+                </li>
+                <!-- Sector 6 -->
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVOr1TGyfg6E9UKNI7EPc9g0Wnc-67Fxr-yw&s" alt="Giải trí">
+                    </div>
+                    <div class="leader-info">
+                        <h3 data-translate="sector-entertainment-title">Giải trí</h3>
+                        <div class="title" data-translate="sector-entertainment-title">Entertainment Vision</div>
+                        <p data-translate="sector-entertainment-text">Chúng tôi hợp tác với các nhà sáng tạo để thúc đẩy nội dung sáng tạo, tăng cường sự tương tác của khán giả và mở rộng phạm vi thị trường.</p>
+                        <div class="leader-quote" data-translate="sector-entertainment-text">"Thúc đẩy nội dung sáng tạo cho khán giả toàn cầu."</div>
+                        <a href="#contact" class="btn" data-translate="sector-btn">Tìm hiểu thêm</a>
+                    </div>
+                </li>
+                <!-- Sector 7 -->
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Giáo dục">
+                    </div>
+                    <div class="leader-info">
+                        <h3 data-translate="sector-education-title">Giáo dục</h3>
+                        <div class="title" data-translate="sector-education-title">Education Empowerment</div>
+                        <p data-translate="sector-education-text">Chúng tôi đầu tư vào các tổ chức và công nghệ giáo dục nâng cao kết quả học tập và mở rộng cơ hội tiếp cận giáo dục chất lượng.</p>
+                        <div class="leader-quote" data-translate="sector-education-text">"Trao quyền cho thế hệ tài năng Việt Nam tiếp theo."</div>
+                        <a href="#contact" class="btn" data-translate="sector-btn">Tìm hiểu thêm</a>
+                    </div>
+                </li>
+                <!-- Sector 8 -->
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1560448205-4d9b3e6bb6db?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bất động sản">
+                    </div>
+                    <div class="leader-info">
+                        <h3 data-translate="sector-realestate-title">Bất động sản</h3>
+                        <div class="title" data-translate="sector-realestate-title">Real Estate Development</div>
+                        <p data-translate="sector-realestate-text">Chúng tôi phát triển và đầu tư vào các dự án bất động sản đột phá định hình đường chân trời và tạo ra các cộng đồng bền vững.</p>
+                        <div class="leader-quote" data-translate="sector-realestate-text">"Xây dựng giá trị lâu dài cho cộng đồng Việt Nam."</div>
+                        <a href="#contact" class="btn" data-translate="sector-btn">Tìm hiểu thêm</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <!-- Leaders Section -->
+    <section id="leaders" class="leaders">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="leaders-title">Lãnh đạo của chúng tôi</h2>
+            </div>
+            <ul id="leadersSlider">
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="An Ngo">
+                    </div>
+                    <div class="leader-info">
+                        <h3>An Ngo</h3>
+                        <div class="title" data-translate="leader-an-title">Tổng Giám đốc & Quyền Giám đốc Vận hành</div>
+                        <p data-translate="leader-an-text1">An Ngo là một nhà điều hành dày dạn kinh nghiệm với hơn 25 năm lãnh đạo trong lĩnh vực phát triển và xây dựng bất động sản.</p>
+                        <div class="leader-quote" data-translate="leader-an-quote">"Tầm nhìn chiến lược kết hợp với sự xuất sắc trong vận hành thúc đẩy tăng trưởng bền vững."</div>
+                        <a href="#" class="btn" data-translate="leader-connect">Kết nối trên LinkedIn</a>
+                    </div>
+                </li>
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWQYkz8J-wVvuz-VxIy2v4-S1OnkqHO1CfyQ&s" alt="Mai Tran">
+                    </div>
+                    <div class="leader-info">
+                        <h3>Mai Tran</h3>
+                        <div class="title" data-translate="leader-mai-title">Trưởng phòng Đầu tư</div>
+                        <p data-translate="leader-mai-text1">Mai Tran mang đến hơn 15 năm kinh nghiệm trong quản lý đầu tư và chiến lược tài chính cho Janus Capital.</p>
+                        <div class="leader-quote" data-translate="leader-mai-quote">"Những khoản đầu tư tốt nhất tạo ra giá trị cho cả cổ đông và xã hội."</div>
+                        <a href="#" class="btn" data-translate="leader-connect">Kết nối trên LinkedIn</a>
+                    </div>
+                </li>
+                <li class="leader-card">
+                    <div class="leader-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Huy Nguyen">
+                    </div>
+                    <div class="leader-info">
+                        <h3>Huy Nguyen</h3>
+                        <div class="title" data-translate="leader-huy-title">Quản lý Danh mục đầu tư</div>
+                        <p data-translate="leader-huy-text1">Huy Nguyen chuyên về tối ưu hóa danh mục đầu tư và quản lý rủi ro với một thập kỷ kinh nghiệm trong lĩnh vực tài chính.</p>
+                        <div class="leader-quote" data-translate="leader-huy-quote">"Đa dạng hóa và thẩm định kỹ lưỡng là nền tảng của đầu tư thành công."</div>
+                        <a href="#" class="btn" data-translate="leader-connect">Kết nối trên LinkedIn</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <!-- Impact Section -->
+    <section id="impact" class="impact">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="impact-title">Tác động & Bền vững</h2>
+            </div>
+            <div class="impact-content">
+                <p data-translate="impact-text1">Janus Capital Vietnam đã đóng góp khoảng 2 tỷ VND cho các sáng kiến từ thiện, nâng cấp cơ sở vật chất lớp học để cải thiện môi trường học tập.</p>
+                <p data-translate="impact-text2">"Janus sẽ tiếp tục đóng góp cho cộng đồng."</p>
+                <div class="impact-stats">
+                    <div class="stat">
+                        <div class="stat-number">2B+</div>
+                        <div class="stat-label" data-translate="impact-stat1">VND đã đóng góp</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label" data-translate="impact-stat2">Phòng học được nâng cấp</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label" data-translate="impact-stat3">Năm cam kết</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- News Section -->
+    <section id="news" class="news">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="news-title">Tin tức</h2>
+            </div>
+            <ul id="newsSlider">
+                <li class="news-card">
+                    <div class="news-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3zXQLCXhBtoISd0LkwHsscYogcVoZBOVkZQ&s" alt="Cập nhật Bán dẫn">
+                    </div>
+                    <div class="news-content">
+                        <h3 data-translate="news1-title">Cập nhật đầu tư quý 3/2025: Dự án Bán dẫn Đà Nẵng</h3>
+                        <p data-translate="news1-text">Janus Capital đang đạt được những tiến bộ đáng kể trong dự án nhà máy chip tại Đà Nẵng, thúc đẩy đổi mới trong công nghệ toàn cầu.</p>
+                        <a href="#" class="btn" data-translate="news-btn">Đọc thêm</a>
+                    </div>
+                </li>
+                <li class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nâng cấp lớp học">
+                    </div>
+                    <div class="news-content">
+                        <h3 data-translate="news2-title">Trao quyền giáo dục: Nâng cấp lớp học tại vùng nông thôn Việt Nam</h3>
+                        <p data-translate="news2-text">Sáng kiến mới nhất của chúng tôi đã nâng cấp 10 lớp học nông thôn với các công cụ hiện đại, nâng cao việc học tập cho hàng trăm học sinh.</p>
+                        <a href="#" class="btn" data-translate="news-btn">Đọc thêm</a>
+                    </div>
+                </li>
+                <li class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Đối tác mới">
+                    </div>
+                    <div class="news-content">
+                        <h3 data-translate="news3-title">Gặp gỡ Đối tác Tư vấn Mới của chúng tôi</h3>
+                        <p data-translate="news3-text">Chúng tôi chào đón một nhà lãnh đạo ngành mới vào hội đồng tư vấn, mang lại chuyên môn để hướng dẫn các khoản đầu tư chiến lược.</p>
+                        <a href="#" class="btn" data-translate="news-btn">Đọc thêm</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-translate="contact-title">Liên hệ / Tham gia</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 data-translate="contact-info-title">Liên hệ với chúng tôi</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <strong data-translate="contact-address-label">Địa chỉ</strong><br>
+                                <span data-translate="contact-address">Janus Capital JSC, Quận 1, TP.HCM, Việt Nam</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <strong data-translate="contact-phone-label">Điện thoại</strong><br>
+                                +84 28 1234 5678
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <strong data-translate="contact-email-label">Email</strong><br>
+                                info@januscapital.vn
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div>
+                                <strong data-translate="contact-map-label">Vị trí</strong><br>
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.669576297694!2d106.69783231537922!3d10.7763937922946!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f1b7c3ed289%3A0xa06651894598e488!2sDistrict%201%2C%20Ho%20Chi%20Minh%20City%2C%20Vietnam!5e0!3m2!1svi!2s!4v1692874581814!5m2!1svi!2s"
+                                    allowfullscreen=""
+                                    loading="lazy">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 data-translate="contact-form-title">Gửi tin nhắn cho chúng tôi</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name" data-translate="contact-form-name">Tên của bạn</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-translate="contact-form-email">Email của bạn</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reason" data-translate="contact-form-reason">Lý do liên hệ</label>
+                            <select id="reason" class="form-control">
+                                <option data-translate="contact-form-reason1">Yêu cầu chung</option>
+                                <option data-translate="contact-form-reason2">Cơ hội đầu tư</option>
+                                <option data-translate="contact-form-reason3">Quan hệ đối tác</option>
+                                <option data-translate="contact-form-reason4">Cơ hội nghề nghiệp</option>
+                                <option data-translate="contact-form-reason5">Yêu cầu truyền thông</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-translate="contact-form-message">Tin nhắn của bạn</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-translate="contact-form-submit">Gửi tin nhắn</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="#" class="logoa"><img src="JanusLogo_Gold 2.png" alt="Janus Capital Logo"></a>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 data-translate="footer-links-title">Liên kết nhanh</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-translate="nav-home">Trang chủ</a></li>
+                        <li><a href="#about" data-translate="nav-about">Về chúng tôi</a></li>
+                        <li><a href="#sectors" data-translate="nav-sectors">Lĩnh vực</a></li>
+                        <li><a href="#leaders" data-translate="nav-leaders">Lãnh đạo</a></li>
+                        <li><a href="#impact" data-translate="nav-impact">Tác động & Bền vững</a></li>
+                        <li><a href="#news" data-translate="nav-news">Tin tức</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-translate="footer-contact-title">Thông tin liên hệ</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-translate="contact-address">Quận 1, TP.HCM, Việt Nam</span></li>
+                        <li><i class="fas fa-phone"></i> +84 28 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@januscapital.vn</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-translate="footer-newsletter-title">Bản tin</h3>
+                    <p data-translate="footer-newsletter-text">Đăng ký để nhận cập nhật về Janus Capital.</p>
+                    <form id="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email của bạn" data-translate-placeholder="footer-newsletter-placeholder" required>
+                        </div>
+                        <button type="submit" class="btn" data-translate="footer-newsletter-btn">Đăng ký</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p data-translate="footer-copyright">&copy; 2025 Janus Capital JSC. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+    
+ <script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Language Translations
+    const translations = {
+        en: {
+            'nav-home': 'Home',
+            'nav-about': 'About Us',
+            'nav-sectors': 'Sectors',
+            'nav-leaders': 'Our Leaders',
+            'nav-impact': 'Impact & Sustainability',
+            'nav-news': 'News',
+            'nav-contact': 'Contact',
+            'hero-title': 'Hard-working past creates comfortable future',
+            'hero-text': 'Janus Capital JSC is a forward-thinking investment group rooted in a vision of transformative growth and long-term impact. With a strategic presence across key sectors including Finance, Education, Technology, Entertainment, and Real Estate, Janus Capital JSC has evolved into a dynamic force driving innovation and opportunity.',
+            'hero-btn-learn': 'Learn More',
+            'hero-btn-contact': 'Contact Us',
+            'about-title': 'About Us',
+            'about-mission-title': 'Our Mission',
+            'about-mission-text': 'At Janus Capital JSC, we exist because we believe in the endless possibilities of sound investment. Whether in times of economic prosperity or uncertainty, our strength lies in identifying opportunities that deliver meaningful returns.',
+            'about-vision-title': 'Our Vision',
+            'about-vision-text': 'Our vision is to be a pillar of Vietnam\'s rise to global prominence—empowering the nation to stand shoulder-to-shoulder with the world\'s most advanced economies.',
+            'about-philosophy-title': 'Our Philosophy',
+            'about-philosophy-text': 'We honor the lessons of the past while boldly shaping the future. Our dual perspective helps us navigate complexity, seize opportunity, and lead with purpose.',
+            'sectors-title': 'Our Investment Sectors',
+            'sector-semi-title': 'Semiconductor Industry',
+            'sector-semi-text': 'With a chip factory under construction in Da Nang, we aim to accelerate the growth of businesses at the forefront of semiconductor advancements, helping to shape the future of computing, communication, and beyond.',
+            'sector-finance-title': 'Finance',
+            'sector-finance-text': 'We partner with high-growth companies in areas such as fintech, banking, insurance, and wealth management, offering both capital and strategic guidance to accelerate their success.',
+            'sector-fnb-title': 'Food & Beverage',
+            'sector-fnb-text': 'We invest in a diverse range of F&B businesses, from innovative startups to established companies, helping them scale, optimize operations, and expand their market presence.',
+            'sector-hospitality-title': 'Hospitality',
+            'sector-hospitality-text': 'We focus on high-growth opportunities within hotels, resorts, and innovative travel experiences, creating exceptional guest experiences.',
+            'sector-retail-title': 'Retail',
+            'sector-retail-text': 'We help retailers scale efficiently, improve operations, and adapt to the evolving demands of modern shoppers.',
+            'sector-entertainment-title': 'Entertainment',
+            'sector-entertainment-text': 'We partner with visionary creators to fuel innovative content, drive audience engagement, and expand market reach.',
+            'sector-education-title': 'Education',
+            'sector-education-text': 'We invest in educational institutions and technologies that enhance learning outcomes and expand access to quality education.',
+            'sector-realestate-title': 'Real Estate',
+            'sector-realestate-text': 'We develop and invest in transformative real estate projects that shape skylines and create sustainable communities.',
+            'sector-btn': 'Learn More',
+            'leaders-title': 'Our Leaders',
+            'leader-an-title': 'Director General & Acting COO',
+            'leader-an-text1': 'An Ngo is a seasoned executive with over 25 years of leadership in real estate development and construction.',
+            'leader-an-quote': '"Strategic vision combined with operational excellence drives sustainable growth."',
+            'leader-mai-title': 'Head of Investment',
+            'leader-mai-text1': 'Mai Tran brings over 15 years of experience in investment management and financial strategy to Janus Capital.',
+            'leader-mai-quote': '"The best investments create value for both shareholders and society."',
+            'leader-huy-title': 'Portfolio Manager',
+            'leader-huy-text1': 'Huy Nguyen specializes in portfolio optimization and risk management with a decade of experience in the financial sector.',
+            'leader-huy-quote': '"Diversification and due diligence are the cornerstones of successful investing."',
+            'leader-connect': 'Connect on LinkedIn',
+            'impact-title': 'Impact & Sustainability',
+            'impact-text1': 'Janus Capital Vietnam has contributed approximately 2 billion VND to charitable initiatives, upgrading classroom facilities to enhance the learning environment.',
+            'impact-text2': '"Janus will continue contributing to the community."',
+            'impact-stat1': 'VND Contributed',
+            'impact-stat2': 'Classrooms Upgraded',
+            'impact-stat3': 'Years of Commitment',
+            'news-title': 'News',
+            'news1-title': 'Q3 2025 Investment Update: Da Nang Semiconductor Project',
+            'news1-text': 'Janus Capital is making significant progress on our chip factory in Da Nang, driving innovation in global technology.',
+            'news2-title': 'Empowering Education: Classroom Upgrades in Rural Vietnam',
+            'news2-text': 'Our latest initiative upgraded 10 rural classrooms with modern tools, enhancing learning for hundreds of students.',
+            'news3-title': 'Meet Our New Advisory Partner',
+            'news3-text': 'We welcome a new industry leader to our advisory board, bringing expertise to guide strategic investments.',
+            'news-btn': 'Read More',
+            'contact-title': 'Contact / Join Us',
+            'contact-info-title': 'Get in Touch',
+            'contact-address-label': 'Address',
+            'contact-address': 'Janus Capital JSC, District 1, Ho Chi Minh City, Vietnam',
+            'contact-phone-label': 'Phone',
+            'contact-email-label': 'Email',
+            'contact-map-label': 'Location',
+            'contact-form-title': 'Send Us a Message',
+            'contact-form-name': 'Your Name',
+            'contact-form-email': 'Your Email',
+            'contact-form-reason': 'Reason for Contact',
+            'contact-form-reason1': 'General Inquiry',
+            'contact-form-reason2': 'Investment Opportunities',
+            'contact-form-reason3': 'Partnerships',
+            'contact-form-reason4': 'Career Opportunities',
+            'contact-form-reason5': 'Media Requests',
+            'contact-form-message': 'Your Message',
+            'contact-form-submit': 'Send Message',
+            'footer-links-title': 'Quick Links',
+            'footer-contact-title': 'Contact Information',
+            'footer-newsletter-title': 'Newsletter',
+            'footer-newsletter-text': 'Subscribe to receive updates about Janus Capital.',
+            'footer-newsletter-placeholder': 'Your Email',
+            'footer-newsletter-btn': 'Subscribe',
+            'footer-copyright': '© 2025 Janus Capital JSC. All rights reserved.'
+        },
+        vi: {
+            'nav-home': 'Trang chủ',
+            'nav-about': 'Về chúng tôi',
+            'nav-sectors': 'Lĩnh vực',
+            'nav-leaders': 'Lãnh đạo',
+            'nav-impact': 'Tác động & Bền vững',
+            'nav-news': 'Tin tức',
+            'nav-contact': 'Liên hệ',
+            'hero-title': 'Quá khứ chăm chỉ tạo nên tương lai thoải mái',
+            'hero-text': 'Janus Capital JSC là một tập đoàn đầu tư tiên phong dựa trên tầm nhìn về sự phát triển đột phá và tác động lâu dài. Với sự hiện diện chiến lược trong các lĩnh vực chính như Tài chính, Giáo dục, Công nghệ, Giải trí và Bất động sản, Janus Capital JSC đã trở thành một lực lượng năng động thúc đẩy đổi mới và cơ hội.',
+            'hero-btn-learn': 'Tìm hiểu thêm',
+            'hero-btn-contact': 'Liên hệ với chúng tôi',
+            'about-title': 'Về chúng tôi',
+            'about-mission-title': 'Sứ mệnh của chúng tôi',
+            'about-mission-text': 'Tại Janus Capital JSC, chúng tôi tồn tại vì niềm tin vào những khả năng vô tận của đầu tư bền vững. Dù trong thời kỳ thịnh vượng hay bất ổn kinh tế, sức mạnh của chúng tôi nằm ở việc xác định các cơ hội mang lại lợi nhuận ý nghĩa.',
+            'about-vision-title': 'Tầm nhìn của chúng tôi',
+            'about-vision-text': 'Tầm nhìn của chúng tôi là trở thành một trụ cột trong sự vươn lên tầm quốc tế của Việt Nam—trao quyền để đất nước sánh vai với các nền kinh tế tiên tiến nhất thế giới.',
+            'about-philosophy-title': 'Triết lý của chúng tôi',
+            'about-philosophy-text': 'Chúng tôi tôn vinh những bài học từ quá khứ trong khi mạnh dạn định hình tương lai. Quan điểm kép giúp chúng tôi điều hướng sự phức tạp, nắm bắt cơ hội và dẫn đầu với mục đích.',
+            'sectors-title': 'Lĩnh vực đầu tư của chúng tôi',
+            'sector-semi-title': 'Ngành bán dẫn',
+            'sector-semi-text': 'Với một nhà máy chip đang được xây dựng tại Đà Nẵng, chúng tôi hướng đến việc thúc đẩy sự phát triển của các doanh nghiệp dẫn đầu trong lĩnh vực bán dẫn, góp phần định hình tương lai của điện toán, truyền thông và hơn thế nữa.',
+            'sector-finance-title': 'Tài chính',
+            'sector-finance-text': 'Chúng tôi hợp tác với các công ty tăng trưởng cao trong các lĩnh vực như fintech, ngân hàng, bảo hiểm và quản lý tài sản, cung cấp cả vốn và hướng dẫn chiến lược để thúc đẩy thành công.',
+            'sector-fnb-title': 'Ẩm thực & Đồ uống',
+            'sector-fnb-text': 'Chúng tôi đầu tư vào một loạt các doanh nghiệp ẩm thực và đồ uống, từ startup sáng tạo đến các công ty đã thành lập, giúp họ mở rộng quy mô và thị trường.',
+            'sector-hospitality-title': 'Khách sạn',
+            'sector-hospitality-text': 'Chúng tôi tập trung vào các cơ hội tăng trưởng cao trong các khách sạn, khu nghỉ dưỡng và trải nghiệm du lịch sáng tạo, tạo ra những trải nghiệm tuyệt vời cho khách hàng.',
+            'sector-retail-title': 'Bán lẻ',
+            'sector-retail-text': 'Chúng tôi giúp các nhà bán lẻ mở rộng quy mô hiệu quả, cải thiện hoạt động và thích nghi với nhu cầu ngày càng thay đổi của người mua sắm hiện đại.',
+            'sector-entertainment-title': 'Giải trí',
+            'sector-entertainment-text': 'Chúng tôi hợp tác với các nhà sáng tạo để thúc đẩy nội dung sáng tạo, tăng cường sự tương tác của khán giả và mở rộng phạm vi thị trường.',
+            'sector-education-title': 'Giáo dục',
+            'sector-education-text': 'Chúng tôi đầu tư vào các tổ chức và công nghệ giáo dục nâng cao kết quả học tập và mở rộng cơ hội tiếp cận giáo dục chất lượng.',
+            'sector-realestate-title': 'Bất động sản',
+            'sector-realestate-text': 'Chúng tôi phát triển và đầu tư vào các dự án bất động sản đột phá định hình đường chân trời và tạo ra các cộng đồng bền vững.',
+            'sector-btn': 'Tìm hiểu thêm',
+            'leaders-title': 'Lãnh đạo của chúng tôi',
+            'leader-an-title': 'Tổng Giám đốc & Quyền Giám đốc Vận hành',
+            'leader-an-text1': 'An Ngo là một nhà điều hành dày dạn kinh nghiệm với hơn 25 năm lãnh đạo trong lĩnh vực phát triển và xây dựng bất động sản.',
+            'leader-an-quote': '"Tầm nhìn chiến lược kết hợp với sự xuất sắc trong vận hành thúc đẩy tăng trưởng bền vững."',
+            'leader-mai-title': 'Trưởng phòng Đầu tư',
+            'leader-mai-text1': 'Mai Tran mang đến hơn 15 năm kinh nghiệm trong quản lý đầu tư và chiến lược tài chính cho Janus Capital.',
+            'leader-mai-quote': '"Những khoản đầu tư tốt nhất tạo ra giá trị cho cả cổ đông và xã hội."',
+            'leader-huy-title': 'Quản lý Danh mục đầu tư',
+            'leader-huy-text1': 'Huy Nguyen chuyên về tối ưu hóa danh mục đầu tư và quản lý rủi ro với một thập kỷ kinh nghiệm trong lĩnh vực tài chính.',
+            'leader-huy-quote': '"Đa dạng hóa và thẩm định kỹ lưỡng là nền tảng của đầu tư thành công."',
+            'leader-connect': 'Kết nối trên LinkedIn',
+            'impact-title': 'Tác động & Bền vững',
+            'impact-text1': 'Janus Capital Vietnam đã đóng góp khoảng 2 tỷ VND cho các sáng kiến từ thiện, nâng cấp cơ sở vật chất lớp học để cải thiện môi trường học tập.',
+            'impact-text2': '"Janus sẽ tiếp tục đóng góp cho cộng đồng."',
+            'impact-stat1': 'VND đã đóng góp',
+            'impact-stat2': 'Phòng học được nâng cấp',
+            'impact-stat3': 'Năm cam kết',
+            'news-title': 'Tin tức',
+            'news1-title': 'Cập nhật đầu tư quý 3/2025: Dự án Bán dẫn Đà Nẵng',
+            'news1-text': 'Janus Capital đang đạt được những tiến bộ đáng kể trong dự án nhà máy chip tại Đà Nẵng, thúc đẩy đổi mới trong công nghệ toàn cầu.',
+            'news2-title': 'Trao quyền giáo dục: Nâng cấp lớp học tại vùng nông thôn Việt Nam',
+            'news2-text': 'Sáng kiến mới nhất của chúng tôi đã nâng cấp 10 lớp học nông thôn với các công cụ hiện đại, nâng cao việc học tập cho hàng trăm học sinh.',
+            'news3-title': 'Gặp gỡ Đối tác Tư vấn Mới của chúng tôi',
+            'news3-text': 'Chúng tôi chào đón một nhà lãnh đạo ngành mới vào hội đồng tư vấn, mang lại chuyên môn để hướng dẫn các khoản đầu tư chiến lược.',
+            'news-btn': 'Đọc thêm',
+            'contact-title': 'Liên hệ / Tham gia',
+            'contact-info-title': 'Liên hệ với chúng tôi',
+            'contact-address-label': 'Địa chỉ',
+            'contact-address': 'Janus Capital JSC, Quận 1, TP.HCM, Việt Nam',
+            'contact-phone-label': 'Điện thoại',
+            'contact-email-label': 'Email',
+            'contact-map-label': 'Vị trí',
+            'contact-form-title': 'Gửi tin nhắn cho chúng tôi',
+            'contact-form-name': 'Tên của bạn',
+            'contact-form-email': 'Email của bạn',
+            'contact-form-reason': 'Lý do liên hệ',
+            'contact-form-reason1': 'Yêu cầu chung',
+            'contact-form-reason2': 'Cơ hội đầu tư',
+            'contact-form-reason3': 'Quan hệ đối tác',
+            'contact-form-reason4': 'Cơ hội nghề nghiệp',
+            'contact-form-reason5': 'Yêu cầu truyền thông',
+            'contact-form-message': 'Tin nhắn của bạn',
+            'contact-form-submit': 'Gửi tin nhắn',
+            'footer-links-title': 'Liên kết nhanh',
+            'footer-contact-title': 'Thông tin liên hệ',
+            'footer-newsletter-title': 'Bản tin',
+            'footer-newsletter-text': 'Đăng ký để nhận cập nhật về Janus Capital.',
+            'footer-newsletter-placeholder': 'Email của bạn',
+            'footer-newsletter-btn': 'Đăng ký',
+            'footer-copyright': '© 2025 Janus Capital JSC. Tất cả quyền được bảo lưu.'
+        }
+    };
+
+    // Language Switcher
+    const flagBtn = document.getElementById('flagBtn');
+    let currentLang = localStorage.getItem('language') || 'vi';
+
+    const updateLanguage = (lang) => {
+        document.querySelectorAll('[data-translate]').forEach(element => {
+            const key = element.getAttribute('data-translate');
+            element.textContent = translations[lang][key] || element.textContent;
+        });
+        document.querySelectorAll('[data-translate-placeholder]').forEach(element => {
+            const key = element.getAttribute('data-translate-placeholder');
+            element.placeholder = translations[lang][key] || element.placeholder;
+        });
+        flagBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+        flagBtn.setAttribute('aria-label', lang === 'en' ? 'Switch to Vietnamese' : 'Chuyển ngôn ngữ sang tiếng Việt');
+        localStorage.setItem('language', lang);
+    };
+
+    flagBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'vi' ? 'en' : 'vi';
+        updateLanguage(currentLang);
+    });
+
+    // Initialize language
+    updateLanguage(currentLang);
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const nav = document.querySelector('nav');
+    mobileMenuBtn.addEventListener('click', () => {
+        nav.classList.toggle('active');
+        mobileMenuBtn.innerHTML = nav.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+
+    // Close mobile menu when clicking a nav link
+    document.querySelectorAll('nav ul li a').forEach(link => {
+        link.addEventListener('click', () => {
+            nav.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+    });
+
+    // Initialize LightSlider
+    const initSlider = (selector, options) => {
+        $(selector).lightSlider({
+            item: 3,
+            slideMargin: 20,
+            loop: true,
+            auto: true,
+            pause: 4000,
+            pauseOnHover: true,
+            speed: 600,
+            controls: true,
+            responsive: [
+                {
+                    breakpoint: 992,
+                    settings: { item: 2 }
+                },
+                {
+                    breakpoint: 576,
+                    settings: { item: 1 }
+                }
+            ],
+            ...options
+        });
+    };
+
+    initSlider('#sectorsSlider', {});
+    initSlider('#leadersSlider', {});
+    initSlider('#newsSlider', {});
+
+    // Scroll Animations with GSAP
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray('section').forEach(section => {
+        gsap.fromTo(section, 
+            { opacity: 0, y: 50 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            }
+        );
+    });
+
+    // Form Submission (Contact and Newsletter)
+    const contactForm = document.getElementById('contact-form');
+    const newsletterForm = document.getElementById('newsletter-form');
+
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert(currentLang === 'vi' ? 'Tin nhắn đã được gửi!' : 'Message sent successfully!');
+        contactForm.reset();
+    });
+
+    newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert(currentLang === 'vi' ? 'Đã đăng ký bản tin!' : 'Subscribed to newsletter!');
+        newsletterForm.reset();
+    });
+
+    // Smooth Scroll for Anchor Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+ </script>
+  </body>
+</html>
